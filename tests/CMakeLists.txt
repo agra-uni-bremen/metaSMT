@@ -8,7 +8,7 @@ link_libraries(boost_test metaSMT)
 find_program(AWK awk)
 
 function (add_all_tests prog cfile)
-  cmake_parse_arguments(opts "" "" "ENVIRONMENT;ARGS;" ${ARGN})
+  cmake_parse_arguments(opts "" "" "ENVIRONMENT;ARGS" ${ARGN})
   execute_process( COMMAND
     ${AWK} -f search_tests.awk ${cfile}
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
@@ -120,7 +120,20 @@ add_test_executable( graph_MiniSAT graph_MiniSAT.cpp
   )
 
 add_test_executable( direct_PicoSAT direct_PicoSAT.cpp
-  REQUIRES PicoSAT_FOUND )
+  REQUIRES PicoSAT_FOUND
+)
+
+add_test_executable( direct_Lingeling direct_Lingeling.cpp
+  REQUIRES Lingeling_FOUND
+)
+
+add_test_executable( graph_Lingeling graph_Lingeling.cpp
+  REQUIRES Lingeling_FOUND
+)
+
+
+
+
 #add_test_executable( graph_PicoSAT graph_PicoSAT.cpp
 #  REQUIRES PicoSAT_FOUND )
 
